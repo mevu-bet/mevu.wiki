@@ -22,3 +22,4 @@ makeWager(
 `eventId` The `bytes32` id of the event the user is betting on.  
 `odds`  The odds chosen by the bet maker where `100` is **1 : 1** (So `1` would be **1 : 100** and `200` would be **2 : 1**)  
 `makerChoice` The team the maker is betting on, either `1` or `2`.  
+> Note: The `checkBalance` modifier allows a user to place a bet without sending the corresponding amount of eth if they have enough unlocked eth in the contract system already to make up the difference. It remains to be seen if this will be useful from a front-end perspective.
