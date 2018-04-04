@@ -2,13 +2,13 @@ To actually make or take a bet the mevu front-end app will be used to send a tra
 
 ## Making Standard Bet
 Use [WagersController](https://github.com/mevu-bet/mevu/blob/master/contracts/WagersController.sol)
-```cs
+```solidity
 makeWager(
         bytes32 wagerId,
-        uint value,       
         bytes32 eventId,
+        uint value,        
         uint odds,
-        uint makerChoice
+        uint makerChoice,
     )    
     notMade(wagerId)
     eventUnlocked(eventId)   
