@@ -16,7 +16,7 @@ function cancelWagerStandard (
 `withdraw` Should always be true if calling from the front end, there is not yet a case where this will be false. 
 
 ### Taken
-> We will not be implementing cancellation of taken wagers at this time.
+> We will not be implementing cancellation of taken standard bets at this time.
 ***
 ## Custom Bets
 ### Untaken
