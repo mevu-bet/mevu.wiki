@@ -1,0 +1,1 @@
+Both standard and custom bets can be cancelled by using [CancelController](https://github.com/mevu-bet/mevu/blob/master/contracts/CancelController.sol)
