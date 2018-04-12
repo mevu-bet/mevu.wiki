@@ -18,7 +18,7 @@ function registerOracle (
 ```
 
 ## Claiming Reward
-After what is known as the 'oracle reporting period' or 'oracle period' (the period of time after an event is over when Oracles submit the outcome) is over a registered Oracle can claim their reward for performing the Oracle service. The length of the oracle period is held by `oraclePeriod` in [Admin.sol](https://github.com/mevu-bet/mevu/blob/master/contracts/Admin.sol). Oracles claim their reward by calling `claimReward` in [OraclesController.sol](https://github.com/mevu-bet/mevu/blob/master/contracts/OraclesController.sol).
+After what is known as the 'oracle reporting period' or 'oracle period' (the period of time after an event is over when Oracles submit the outcome) is over a registered Oracle can claim their reward for performing the Oracle service. The length of the oracle period is held by `oraclePeriod` in [Admin.sol](https://github.com/mevu-bet/mevu/blob/master/contracts/Admin.sol). The term reward may be a bit of a misnomer since if an Oracle is found to be against consensus they will recieve 0 ETH in earnings and will also lose half of the MVU they staked. Oracles claim their reward by calling `claimReward` in [OraclesController.sol](https://github.com/mevu-bet/mevu/blob/master/contracts/OraclesController.sol).
 ```solidity
 function claimReward (bytes32 eventId )
         onlyOracle(eventId)
@@ -37,3 +37,4 @@ function claimRefund (bytes32 eventId)
 ```
 
 ## Withdrawing
+Currently, the `claimReward` function detailed above only calculates an Oracles reward (ETH and MVU) and unlocks it for withdrawal but does not actually transfer to the Oracle. To obtain earnings, Oracles must call `withdraw` in [OraclesController.sol](https://github.com/mevu-bet/mevu/blob/master/contracts/OraclesController.sol) for MVU and `withdraw` in [Mevu.sol](https://github.com/mevu-bet/mevu/blob/master/contracts/Mevu.sol) for ETH.
