@@ -20,5 +20,13 @@ function registerOracle (
 ## Claiming Reward
 
 ## Claiming Refund
+In the event that a user has registered as an Oracle for an event but there are not enough registered Oracles to meet the minimum required number for that event then that user is entitled to a refund of their MVU tokens staked. After the Oracle period has passed (`oraclePeriod` in [Admin.sol](https://github.com/mevu-bet/mevu/blob/master/contracts/Admin.sol)) the user may call `claimRefund` in [OraclesController.sol](https://github.com/mevu-bet/mevu/blob/master/contracts/OraclesController.sol)
+```solidity
+function claimRefund (bytes32 eventId)
+        refundNotClaimed(eventId)
+        onlyOracle(eventId)
+        eventLocked(eventId)
+        noWinner(eventId)
+```
 
 ## Withdrawing
