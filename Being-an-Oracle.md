@@ -2,10 +2,20 @@
 In order to become an Oracle a user must first have their ethereum address added to the mapping of verified Oracles in [OracleVerifier.sol](https://github.com/mevu-bet/mevu/blob/master/contracts/OracleVerifier.sol). Currently only an address authorized by the owner can verify a new address.
 
 ## MVU Allowance
-The process of oraclizing an event involves staking some amount of MVU tokens, which entails sending these tokens to the Mevu platform of smart-contracts. By establishing an allowance of your tokens that the Mevu platform can spend (with a one-time transaction), this allows users to become an oracle for an event with one transaction instead of two every time. This allowance is automatically depleted as users become Oracles and stake MVU and so must be periodically reset if it is not set high enough initially. The allowance can be set on the front end by clicking the button indicating so or by calling `approve` on the MVU token contract. 
+The process of oraclizing an event involves staking some amount of MVU tokens, which entails sending these tokens to the Mevu platform of smart-contracts. By establishing an allowance of your tokens that the Mevu platform can spend (with a one-time transaction), this allows users to become an oracle for an event with one transaction instead of two every time. This allowance is automatically depleted as users become Oracles and stake MVU and so must be periodically reset if it is not set high enough initially. The allowance can be set on the front end by clicking the button indicating so or directly in the smart-contract by calling `approve` on the MVU token contract and specifying the address where [OraclesController.sol](https://github.com/mevu-bet/mevu/blob/master/contracts/OraclesController.sol) sits as the spender. 
 
 ## Registering as an Oracle for an Event
-
+Once verified and with a MVU allowance, a user can actually become an Oracle for an event. After the event has happened the user decides their stake (must be less than their MVU allowance) and inputs the event winner (`1` for team one, `2` for team two and `3` for a tie). This is accomplished through the `registerOracle` function in [OraclesController.sol](https://github.com/mevu-bet/mevu/blob/master/contracts/OraclesController.sol)
+```solidity
+function registerOracle (          
+    bytes32 eventId,
+    uint mvuStake,
+    uint winnerVote
+    ) 
+        eventUnlocked(eventId) 
+        onlyVerified          
+        mustBeVoteReady(eventId)
+```
 
 ## Claiming Reward
 
